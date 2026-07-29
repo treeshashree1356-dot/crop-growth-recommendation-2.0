@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="blur-background">
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        🌱 AgriSmart
+
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a href="/">Home</a></li>
+
+        <li><a href="/predict">Predict</a></li>
+
+        <li><a href="/about">About</a></li>
+
+        <li>
+    <a href="/history" >
+        Prediction History
+    </a>
+</li>
+
+    </ul>
+
+   
+        <a href="/logout" class="logout-btn">
+
+            Logout
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="result-page">
+
+
+    <h1>
+
+         Crop Recommendation Result
+
+    </h1>
+
+
+    <div class="best-card">
+
+        <h2>
+
+             Highly Recommended Crop
+
+        </h2>
+
+        <img
+
+            src="{{ url_for('static', filename=best_crop.image) }}"
+
+            class="best-image"
+
+            alt="{{ best_crop.crop }}">
+
+
+        <h2>
+
+            {{ best_crop.crop|title }}
+
+        </h2>
+
+
+        <div class="progress">
+
+            <div class="progress-bar"
+
+                 data-width: " {{ best_crop.confidence }}">
+
+                {{ best_crop.confidence }}%
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="other-card">
+
+        <h2>
+
+             Other Recommended Crops
+
+        </h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Image</th>
+
+                    <th>Crop</th>
+
+                    <th>Confidence</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for crop in other_crops %}
+
+                <tr>
+
+                    <td>
+
+                        <img
+
+                        src="{{ url_for('static', filename=crop.image) }}"
+
+                        class="small-crop-image"
+
+                        alt="{{ crop.crop }}">
+
+                    </td>
+
+                    <td>
+
+                        {{ crop.crop|title }}
+
+                    </td>
+
+                    <td>
+
+                        {{ crop.confidence }}%
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div class="button-row">
+
+        <a href="/"
+
+           class="home-btn">
+
+            🏠 Home
+
+        </a>
+
+        <a href="/predict"
+
+           class="predict-btn">
+
+            🔄 Predict Again
+
+        </a>
+        <button style="text-decoration:none; color:white; background-color:#3EAB6A; padding:10px 15px; border-width:0px; border-radius:10px;">
+
+        <a href="/history" class="secondary-btn" style="color:white; text-decoration:none;">
+        📜 Prediction History
+    </a>
+</button>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

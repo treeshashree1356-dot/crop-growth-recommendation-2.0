@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction History | AgriSmart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="blur-background">
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        🌱 AgriSmart
+
+    </div>
+
+    <ul>
+
+        <li>
+
+            <a href="/">Home</a>
+
+        </li>
+
+        <li>
+
+            <a href="/predict">Predict Crop</a>
+
+        </li>
+
+        <li>
+
+            <a href="/history" class="active">
+
+                Prediction History
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="/about">About</a>
+
+        </li>
+
+        <li>
+            <button>
+
+            <a href="/logout" style="background-color:rgb(206, 29, 29); border-width:0px; border-radius:5px; padding:10px 10px; width:auto; ">
+
+                Logout
+
+            </a>
+            </button>
+
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<div class="history-container">
+    <div>
+
+    <h1 style="margin:20px; text-decoration:underline;">
+
+        Prediction History
+
+    </h1>
+    </div>
+
+    {% if history %}
+
+    <div class="history-grid">
+
+        {% for item in history %}
+
+        <div class="history-card" style="margin:20px;">
+
+            <img
+                src="{{ url_for('static',
+                filename='images/crops/' + item.best_crop|lower + '.jpg') }}"
+                class="history-image" style="width:50%; border-radius:15px" >
+
+            <h2>
+
+                {{ item.best_crop.title() }}
+
+            </h2>
+
+            <h3>
+
+                {{ item.best_confidence }} %
+
+            </h3>
+
+            <p>
+
+                {{ item.prediction_date }}
+
+            </p>
+
+
+            <div class="history-buttons" style=" margin-top:20px;">
+                <button>
+
+                <a
+                   href="/history/{{ item.id }}"
+                   class="view-btn" style="text-decoration:none; color:white; background-color:#3EAB6A; padding:10px 15px; border-width:0px; border-radius:10px;">
+
+                    👁 View Details
+
+                </a>
+                </button>
+                <button>
+
+                <a
+                   href="/history/delete/{{ item.id }}"
+                   class="delete-btn"
+                   onclick="return confirm('Delete this prediction?')" style="text-decoration:none; color:white; background-color:#3EAB6A; padding:10px 15px; border-width:0px; border-radius:10px;">
+
+                    🗑 Delete
+
+                </a>
+                </button>
+                <hr style="margin-top:18px">
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="no-history">
+
+        <h2>
+
+            No Prediction History Found
+
+        </h2>
+
+        <a
+           href="/predict"
+           class="predict-btn">
+
+            Predict Crop
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

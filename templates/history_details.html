@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Details | AgriSmart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="blur-background">
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        🌱 AgriSmart
+
+    </div>
+
+    <ul>
+
+        <li><a href="/">Home</a></li>
+
+        <li><a href="/predict">Predict Crop</a></li>
+
+        <li><a href="/history">Prediction History</a></li>
+
+        <li><a href="/about">About</a></li>
+
+        <li><button><a href="/logout" style="background-color:rgb(206, 29, 29); border-width:0px; border-radius:5px; padding:10px 10px; width:auto; ">Logout</a></button></li>
+
+    </ul>
+
+</nav>
+
+
+<div class="result-container">
+
+    <div class="result-card">
+
+        <h1>
+
+            🌾 Prediction Details
+
+        </h1>
+
+        <img
+
+            src="{{ url_for('static',
+            filename='images/crops/' + prediction.best_crop|lower + '.jpg') }}"
+
+            class="result-image" style="width:70%; border-radius:15px;">
+
+        <h2>
+
+            {{ prediction.best_crop.title() }}
+
+        </h2>
+
+        <h3 style="margin:10px">
+
+            Profit :
+            {{ prediction.best_confidence }} %
+
+        </h3>
+
+        <hr>
+
+        <h2 style="margin:20px;">
+
+            Input Values
+
+        </h2>
+
+        <table class="details-table" style="padding:20px 0px; text-align:center; display:flex; justify-content:center; border-width:0px" border="black" cellPadding:10px;>
+
+            <tr>
+
+                <td>Nitrogen</td>
+
+                <td>{{ prediction.nitrogen }}</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Phosphorus</td>
+
+                <td>{{ prediction.phosphorus }}</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Potassium</td>
+
+                <td>{{ prediction.potassium }}</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Temperature</td>
+
+                <td>{{ prediction.temperature }} °C</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Humidity</td>
+
+                <td>{{ prediction.humidity }} %</td>
+
+            </tr>
+
+            <tr>
+
+                <td>pH</td>
+
+                <td>{{ prediction.ph }}</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Rainfall</td>
+
+                <td>{{ prediction.rainfall }} mm</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Date</td>
+
+                <td>{{ prediction.prediction_date }}</td>
+
+            </tr>
+
+        </table>
+
+        <hr>
+
+        <h2 style="margin:20px">
+
+            Other Recommended Crops
+
+        </h2>
+
+        <div class="recommendation-grid">
+
+            <div class="recommend-card">
+
+                <img
+                    src="{{ url_for('static',
+                    filename='images/crops/' + prediction.second_crop|lower + '.jpg') }}" style="width:100%; border-radius:10px;">
+
+                <h4>
+
+                    {{ prediction.second_crop.title() }}
+
+                </h4>
+
+                <p>
+
+                    {{ prediction.second_confidence }} %
+
+                </p>
+
+            </div>
+
+            <div class="recommend-card">
+
+                <img
+                    src="{{ url_for('static',
+                    filename='images/crops/' + prediction.third_crop|lower + '.jpg') }}" style="border-radius:10px">
+
+                <h4>
+
+                    {{ prediction.third_crop.title() }}
+
+                </h4>
+
+                <p>
+
+                    {{ prediction.third_confidence }} %
+
+                </p>
+
+            </div>
+
+            <div class="recommend-card">
+
+                <img
+                    src="{{ url_for('static',
+                    filename='images/crops/' + prediction.fourth_crop|lower + '.jpg') }}" style="border-radius:10px">
+
+                <h4>
+
+                    {{ prediction.fourth_crop.title() }}
+
+                </h4>
+
+                <p>
+
+                    {{ prediction.fourth_confidence }} %
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="action-buttons " style="display:flex; justify-content:space-around;">
+            <button>
+
+            <a
+
+                href="/history"
+
+                class="secondary-btn" style="text-decoration:none; color:white; background-color:#3EAB6A; padding:10px 15px; border-width:0px; border-radius:10px;" >
+
+                ← Back
+
+            </a>
+            </button>
+            <button>
+
+            <a
+
+                href="/predict"
+
+                class="primary-btn" style="text-decoration:none; color:white; background-color:#3EAB6A; padding:10px 15px; border-width:0px; border-radius:10px;">
+
+                🔄 Predict Again
+                
+
+            </a>
+            </button>
+            <button>
+
+            <a
+
+                href="/download/{{ prediction.id }}"
+
+                class="download-btn" style="text-decoration:none; color:white; background-color:#3EAB6A; padding:10px 15px; border-width:0px; border-radius:10px;">
+
+                📄 Download PDF
+
+            </a>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

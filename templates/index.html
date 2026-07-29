@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crop Recommendation System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="home-page">
+
+<nav class="navbar">
+
+    <div class="logo">
+        🌱 AgriSmart
+    </div>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="/">Home</a>
+        </li>
+
+        <li>
+            <a href="/predict">Predict Crop</a>
+        </li>
+
+        <li>
+            <a href="/about">About</a>
+        </li>
+
+        <li>
+    <a href="/history">
+        Prediction History
+    </a>
+</li>
+
+    </ul>
+
+    <div class="user-panel">
+
+         Welcome {{ username }}
+
+
+        </div>
+
+        <a href="/logout" class="logout-btn">
+
+            Logout
+
+        </a>
+
+    </div>
+
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+
+            AI Powered Crop Recommendation
+
+        </h1>
+
+        <p>
+
+            Predict the best crop based on Nitrogen, Phosphorus,
+            Potassium, Temperature, Humidity, pH and Rainfall
+            using a Random Forest Machine Learning model.
+
+        </p>
+
+        <a href="/predict">
+
+            <button>
+
+                🌾 Start Prediction
+
+            </button>
+
+        </a>
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <h2>
+
+        Why Choose Our System?
+
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3> Smart Prediction</h3>
+
+            <p>
+
+                Uses Random Forest algorithm for highly accurate crop recommendation.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3> Data Driven</h3>
+
+            <p>
+
+                Prediction based on NPK values, weather conditions,
+                soil pH and rainfall.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3> Fast Results</h3>
+
+            <p>
+
+                Get crop recommendations instantly using our trained AI model.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="info">
+
+    <h2>
+
+        Smart Agriculture
+
+    </h2>
+
+    <p>
+
+        Artificial Intelligence is transforming agriculture by helping
+        farmers choose crops with better productivity. This system uses
+        Machine Learning to analyze soil nutrients and environmental
+        conditions to recommend the most suitable crop.
+
+    </p>
+
+</section>
+
+<footer>
+
+    <p>
+
+        © 2026 Crop Recommendation System | Developed using Flask &
+        Random Forest
+
+    </p>
+
+</footer>
+
+</body>
+
+</html>
